@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #6C63FF;
+  --brand-light: #A09FFF;
+  --accent-red: #FF6B6B;
+  --accent-teal: #4ECDC4;
+  --accent-orange: #FFB347;
+  --dark: #0A0B1E;
+  --darker: #060714;
+  --card: #12142E;
+  --card2: #1A1C3E;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+  --text: #F0F0FF;
+  --muted: #8B8DB8;
+  --subtle: #3A3C6E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--darker);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--darker); }
+::-webkit-scrollbar-thumb { background: var(--subtle); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand); }
+
+/* Glass card */
+.glass-card {
+  background: rgba(18, 20, 46, 0.8);
+  border: 0.5px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #6C63FF, #FF6B6B, #4ECDC4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-brand { box-shadow: 0 0 20px rgba(108, 99, 255, 0.3); }
+.glow-red   { box-shadow: 0 0 20px rgba(255, 107, 107, 0.3); }
+.glow-teal  { box-shadow: 0 0 20px rgba(78, 205, 196, 0.3); }
+
+/* Animated background orbs */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-24px) scale(1.04); }
+}
+
+/* Chip active state */
+.chip-active {
+  background: rgba(108, 99, 255, 0.18);
+  border-color: var(--brand);
+  color: var(--brand-light);
+}
+
+/* Pulse dot */
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(108, 99, 255, 0); }
+}
+
+/* Input styles */
+.form-input {
+  @apply w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-[#8B8DB8] outline-none transition-all focus:border-brand focus:bg-white/8;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-gradient-to-r from-brand to-purple-600 text-white px-6 py-2.5 rounded-xl font-medium text-sm transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/30 active:translate-y-0;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-[#8B8DB8] px-4 py-2 rounded-xl border border-white/10 text-sm transition-all hover:bg-white/5 hover:border-brand/40 hover:text-white;
+}
+
+/* Card hover */
+.college-card-hover {
+  @apply transition-all duration-200 hover:-translate-y-1 hover:border-brand/40 cursor-pointer;
+}
+
+/* Range input */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--subtle);
+  border-radius: 4px;
+  height: 4px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--brand);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(108, 99, 255, 0.5);
+}
+
+/* Admission chance bars */
+.chance-bar-dream { background: linear-gradient(90deg, #FF6B6B, #FF9E9E); }
+.chance-bar-safe  { background: linear-gradient(90deg, #4ECDC4, #81E0DA); }
+.chance-bar-backup { background: linear-gradient(90deg, #FFB347, #FFD07B); }
+
+/* Category borders */
+.border-dream  { border-left: 3px solid #FF6B6B !important; }
+.border-safe   { border-left: 3px solid #4ECDC4 !important; }
+.border-backup { border-left: 3px solid #FFB347 !important; }
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, var(--card) 25%, var(--card2) 50%, var(--card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 bg-[#1A1C3E] border border-white/10 text-xs text-white px-2 py-1 rounded-md pointer-events-none;
+}
+
+/* Chat bubble animations */
+.chat-msg-enter {
+  animation: chatEnter 0.25s ease forwards;
+}
+
+@keyframes chatEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
